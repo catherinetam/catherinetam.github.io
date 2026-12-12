@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catherine Tam’s developer portfolio, featuring work in web development, enterprise automation and applied AI.">
+  <meta name="theme-color" content="#191020">
+  <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="assets/ct-monogram.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="feedback.js" defer></script>
+  <title>Catherine Tam · Developer Portfolio</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" aria-label="Site header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#off-the-clock"><span class="nav-full-label">Off the clock</span><span class="nav-short-label">Life</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="intro-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Software development &amp; automation</p>
+          <h1 id="intro-title">Catherine <em>Tam<span>.</span></em></h1>
+          <p class="hero-intro">I’m a developer in Melbourne. I build things for the web and automate the parts of work that get repetitive.</p>
+        </div>
+        <div class="hero-portrait">
+          <img src="assets/catherine-portrait.webp" alt="Catherine Tam holding bouquets of flowers" width="960" height="1280" fetchpriority="high">
+        </div>
+        <a class="hero-scroll" href="#work">Scroll to explore</a>
+      </div>
+    </section>
+
+    <section class="section work-section shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading work-heading">
+        <h2 id="work-title">Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden></div>
+      </div>
+      <p id="project-count" class="sr-only" role="status"></p>
+      <div class="project-grid"></div>
+      <noscript><p>Enable JavaScript to explore the project gallery and walkthrough.</p></noscript>
+      <template id="project-card-template">
+        <article class="project-card">
+          <div class="project-visual" aria-hidden="true" hidden>
+            <div class="photo-stack">
+              <div class="photo-back"></div>
+              <div class="photo-front"><img alt="" loading="lazy"><span></span></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-meta"><span class="project-type"></span><span class="status"></span></div>
+            <h3></h3>
+            <p class="project-description"></p>
+            <ul class="tags" aria-label="Project technologies"></ul>
+            <div class="project-actions">
+              <button class="text-button walkthrough-link" type="button">Open walkthrough</button>
+              <a class="text-button repository-link" hidden>View on GitHub</a>
+              <span class="repository-note" hidden>Private repository</span>
+            </div>
+            <details>
+              <summary>Read case study</summary>
+              <div class="case-body"></div>
+            </details>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section class="walkthrough-section" id="walkthrough" aria-labelledby="walkthrough-title" hidden>
+      <div class="shell walkthrough-inner">
+        <div class="walkthrough-intro">
+          <h2 id="walkthrough-title" tabindex="-1">Project walkthrough</h2>
+          <p>Explore the problem, my approach, the technology and where the work stands.</p>
+          <div class="walkthrough-chooser" hidden>
+            <label for="project-select">Choose a project</label>
+            <div class="select-wrap"><select id="project-select"></select></div>
+          </div>
+        </div>
+        <div class="walkthrough-card">
+          <div class="walkthrough-meta">
+            <p id="walkthrough-project"></p>
+            <span id="walkthrough-status" class="status"></span>
+          </div>
+          <div class="step-tabs" role="tablist" aria-label="Walkthrough steps">
+            <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true" data-step="problem">Problem</button>
+            <button type="button" role="tab" id="tab-approach" aria-controls="panel-approach" aria-selected="false" tabindex="-1" data-step="approach">Approach</button>
+            <button type="button" role="tab" id="tab-technologies" aria-controls="panel-technologies" aria-selected="false" tabindex="-1" data-step="technologies">Technologies</button>
+            <button type="button" role="tab" id="tab-outcome" aria-controls="panel-outcome" aria-selected="false" tabindex="-1" data-step="outcome">Outcome</button>
+          </div>
+          <div class="step-panel" id="panel-problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0"></div>
+          <div class="step-panel" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach" tabindex="0" hidden></div>
+          <div class="step-panel" id="panel-technologies" role="tabpanel" aria-labelledby="tab-technologies" tabindex="0" hidden></div>
+          <div class="step-panel" id="panel-outcome" role="tabpanel" aria-labelledby="tab-outcome" tabindex="0" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section shell" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <h2 id="experience-title">Professional experience</h2>
+      </div>
+      <ol class="experience-list" role="list">
+        <li>
+          <div class="experience-meta"><strong>Cenitex</strong><span>From September 2025</span></div>
+          <div><h3>Graduate, Application Development</h3><p>Built and maintained web application features with a focus on responsive interfaces and accessibility. Collaborated with developers and QA to investigate issues, review changes and test releases.</p></div>
+        </li>
+        <li>
+          <div class="experience-meta"><strong>Cenitex</strong><span>February – August 2025</span></div>
+          <div><h3>Graduate, Automation &amp; Engineering</h3><p>Contributed to enterprise scripting and workflow automation. Worked with engineering teams on integration testing and troubleshooting.</p></div>
+        </li>
+        <li>
+          <div class="experience-meta"><strong>Uniting Vic.Tas</strong><span>February – May 2024</span></div>
+          <div><h3>Data Wrangling and Visualisation Intern</h3><p>Used Python for data preparation and document processing, with a focus on making information easier to use.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section education-section shell" id="education" aria-labelledby="education-title">
+      <div class="section-heading">
+        <h2 id="education-title">Education</h2>
+      </div>
+      <div class="education-grid">
+        <article class="degree-card">
+          <div class="degree-meta"><span>University of Melbourne</span><time datetime="2024">2024</time></div>
+          <h3>Master of Information Technology</h3>
+          <p>Artificial Intelligence</p>
+        </article>
+        <article class="degree-card">
+          <div class="degree-meta"><span>University of Melbourne</span><time datetime="2022">2022</time></div>
+          <h3>Bachelor of Commerce</h3>
+          <p>Economics and Finance</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section skills-section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <h2 id="skills-title">Technical skills</h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3>Web development</h3>
+          <ul class="tags"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>HTML &amp; CSS</li><li>Tailwind CSS</li><li>REST APIs</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>Enterprise automation</h3>
+          <ul class="tags"><li>PowerShell</li><li>Ansible Automation Platform</li><li>ServiceNow</li><li>Active Directory</li><li>SCCM</li><li>Power Automate</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>Applied AI &amp; data</h3>
+          <ul class="tags"><li>Microsoft Copilot Studio</li><li>Agent evaluation</li><li>RAG prototyping</li><li>Python</li><li>Azure Cosmos DB</li><li>Dataverse</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section personal-section shell" id="off-the-clock" aria-labelledby="personal-title">
+      <div class="personal-intro">
+        <h2 id="personal-title">Off the <em>clock.</em></h2>
+        <p>I was born and raised in Macao. I moved to Melbourne in 2020 for uni and have lived here ever since.</p>
+        <div class="personal-location">
+          <figure>
+            <div class="macao-photo">
+              <img src="assets/macao-tower.webp" alt="Macao Tower and the waterfront at dusk" width="720" height="960" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Macao Tower</figcaption>
+          </figure>
+          <figure>
+            <div class="macao-map">
+              <img src="assets/macao-estuary.webp" alt="Map of the Pearl River Estuary, with Macao on the west bank and Hong Kong to the east" width="720" height="486" loading="lazy" decoding="async">
+              <span class="macao-map-neighbour" aria-hidden="true">Hong Kong</span>
+              <a class="macao-map-link" href="https://en.wikipedia.org/wiki/Macau" aria-label="Macao on Wikipedia">
+                <span class="map-pin" aria-hidden="true"></span>
+                <span>Macao</span>
+              </a>
+            </div>
+            <figcaption>Pearl River Estuary</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="personal-notes">
+        <article class="personal-note personal-tennis">
+          <span class="personal-note-emoji" aria-hidden="true">🎾</span>
+          <h3>On the court</h3>
+          <p>I play tennis most weeks. My two-handed backhand is the shot I trust most, and I’m still working on getting more spin.</p>
+        </article>
+        <article class="personal-note personal-movement">
+          <span class="personal-note-emoji" aria-hidden="true">🏃‍♀️</span>
+          <h3>On the move</h3>
+          <p>I do Pilates and run the occasional parkrun. I ran the 5K at the Nike Melbourne Marathon Festival in October 2025 and finished the Run Melbourne 10K in July 2026.</p>
+        </article>
+        <article class="personal-note personal-everyday">
+          <div class="personal-everyday-copy">
+            <span class="personal-note-emoji" aria-hidden="true">🥐 ☕️ 🍰</span>
+            <h3>Little things I love</h3>
+            <p>I love trying new cafés around Melbourne and taking photos of ordinary days. My camera roll is full of pastries, coffees and drinks, but finding a café I’d tried recently meant a lot of scrolling. That’s what inspired <a href="#work">Record Your Day</a>.</p>
+          </div>
+          <div class="personal-cafe-photo">
+            <img src="assets/melbourne-cafe.webp" alt="Pastries and two iced drinks by a Melbourne café window" width="720" height="960" loading="lazy" decoding="async">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <h2 id="contact-title">Let’s <em>connect.</em></h2>
+        <p>Have a project in mind or just want to say hi? I’d love to hear from you.</p>
+        <div class="contact-actions">
+          <a class="button button-light" href="https://www.linkedin.com/in/catherinetam/">Connect on LinkedIn</a>
+          <a class="contact-email" href="mailto:catherinetwlam@gmail.com">catherinetwlam@gmail.com</a>
+        </div>
+      </div>
+      <section class="feedback-panel" id="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Leave a little note.</h2>
+        <p id="feedback-hint">What did you like? What could be better? No name or email required.</p>
+        <form id="feedback-form" method="post" data-endpoint="https://formspree.io/f/mdezezar" aria-describedby="feedback-hint feedback-status">
+          <fieldset disabled>
+            <label for="feedback-message">Anonymous feedback</label>
+            <textarea id="feedback-message" name="message" rows="4" maxlength="1500" required></textarea>
+            <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1"></div>
+            <input type="hidden" name="subject" value="Anonymous portfolio feedback">
+            <button class="button feedback-submit" type="submit">Send feedback</button>
+          </fieldset>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite">Anonymous feedback is temporarily unavailable.</p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>© 2026 Catherine Tam</span>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top"></a>
+</body>
+</html>
