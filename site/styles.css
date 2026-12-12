@@ -57,8 +57,8 @@ body::after {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: var(--grain) 0 0 / 96px 96px;
-  opacity: .24;
+  background: var(--grain) 0 0 / 144px 144px;
+  opacity: .55;
 }
 button, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -841,7 +841,7 @@ h3 { line-height: 1.24; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.button, .text-button, .icon-link, .back-to-top, .site-nav a) { transition: scale .17s ease, background-color .17s ease, color .17s ease; }
-  :is(.button, .text-button, .icon-link, .back-to-top, .site-nav a):not(:disabled):hover { scale: 1.045; }
+  :is(.button, .text-button, .icon-link, .back-to-top, .site-nav a):not(:disabled, .hero-resume, .feedback-submit):hover { scale: 1.045; }
   .macao-map-link:hover > span:last-child { animation: pin-wiggle .32s ease; }
 }
 @media (prefers-reduced-motion: no-preference) {
