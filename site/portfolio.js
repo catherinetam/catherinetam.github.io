@@ -12,7 +12,6 @@ const cardTemplate = document.querySelector("#project-card-template");
 const walkthrough = document.querySelector("#walkthrough");
 const walkthroughTemplate = document.querySelector("#walkthrough-template");
 const walkthroughList = document.querySelector(".walkthrough-list");
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function textElement(tag, text) {
   const element = document.createElement(tag);
@@ -145,21 +144,11 @@ const trackedLinks = Array.from(siteNav.querySelectorAll("a[href^='#']"), link =
   section: document.getElementById(link.hash.slice(1))
 }));
 const main = document.getElementById("main");
-const hero = document.querySelector(".hero");
 let currentLink;
 let scrollFrame;
-let heroLight;
 
 function updateCurrentSection() {
   scrollFrame = undefined;
-  const height = hero.offsetHeight;
-  const progress = Math.max(0, Math.min(1, (window.scrollY / Math.max(1, height) - .15) / .85));
-  const light = (1 - progress * progress * (3 - 2 * progress)).toFixed(3);
-  if (light !== heroLight) {
-    page.style.setProperty("--hero-light", light);
-    heroLight = light;
-  }
-
   const readingLine = siteNav.getBoundingClientRect().bottom + 34;
   const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   let current;
@@ -186,15 +175,3 @@ window.addEventListener("resize", scheduleSectionUpdate);
 window.addEventListener("pageshow", scheduleSectionUpdate);
 if ("ResizeObserver" in window) new ResizeObserver(scheduleSectionUpdate).observe(main);
 updateCurrentSection();
-
-if ("IntersectionObserver" in window) {
-  const headingObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!motion.matches) entry.target.classList.add("heading-arrived");
-      headingObserver.unobserve(entry.target);
-    }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: .2 });
-
-  for (const heading of main.querySelectorAll("h2")) headingObserver.observe(heading);
-}

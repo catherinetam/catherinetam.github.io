@@ -229,11 +229,11 @@
       </div>
       <section class="feedback-panel" id="feedback" aria-labelledby="feedback-title">
         <h2 id="feedback-title">Leave a little note.</h2>
-        <p id="feedback-hint">What did you like? What could be better? No name or email required.</p>
+        <p id="feedback-hint">What did you like? What could be better? Anonymous notes can be up to 2,000 characters.</p>
         <form id="feedback-form" method="post" data-endpoint="https://formspree.io/f/mdezezar" aria-describedby="feedback-hint feedback-status">
           <fieldset disabled>
             <label for="feedback-message">Anonymous feedback</label>
-            <textarea id="feedback-message" name="message" rows="4" maxlength="1500" required></textarea>
+            <textarea id="feedback-message" name="message" rows="4" maxlength="2000" aria-describedby="feedback-hint" required></textarea>
             <div hidden><input name="_gotcha" autocomplete="off" tabindex="-1"></div>
             <input type="hidden" name="subject" value="Anonymous portfolio feedback">
             <button class="button feedback-submit" type="submit">Send feedback</button>

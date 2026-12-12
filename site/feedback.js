@@ -9,12 +9,26 @@ if (/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(feedbackEndpoint)) {
   feedbackFields.disabled = false;
   feedbackStatus.textContent = "";
 
-  feedbackMessage.addEventListener("input", () => feedbackMessage.setCustomValidity(""));
+  feedbackMessage.addEventListener("input", () => {
+    const limit = feedbackMessage.maxLength;
+    if (feedbackMessage.value.length > limit) {
+      const clipped = feedbackMessage.value.slice(0, limit);
+      feedbackMessage.value = clipped.replace(/[\uD800-\uDBFF]$/, "");
+    }
+    feedbackMessage.setCustomValidity("");
+  });
   feedbackForm.addEventListener("submit", async event => {
     event.preventDefault();
     if (feedbackButton.disabled) return;
 
-    const message = feedbackMessage.value.trim();
+    const value = feedbackMessage.value;
+    if (value.length > feedbackMessage.maxLength) {
+      feedbackMessage.setCustomValidity("Keep your note to 2,000 characters or fewer.");
+      feedbackMessage.reportValidity();
+      return;
+    }
+
+    const message = value.trim();
     if (!message) {
       feedbackMessage.setCustomValidity("Write a little note before sending.");
       feedbackMessage.reportValidity();
