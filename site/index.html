@@ -9,8 +9,10 @@
   <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="assets/ct-monogram.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project-carousel.css">
   <script src="projects.js" defer></script>
   <script src="portfolio.js" defer></script>
+  <script type="module" src="project-carousel.js"></script>
   <script src="feedback.js" defer></script>
   <title>Catherine Tam · Developer Portfolio</title>
 </head>
@@ -31,9 +33,9 @@
     <section class="hero" id="top" aria-labelledby="intro-title">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="hero-kicker">Software development &amp; automation</p>
+          <p class="hero-kicker">Software and AI developer</p>
           <h1 id="intro-title">Catherine <em>Tam<span>.</span></em></h1>
-          <p class="hero-intro">I’m a developer in Melbourne. I build things for the web and automate the parts of work that get repetitive.</p>
+          <p class="hero-intro">I’m a software and AI developer in Melbourne. I build web applications and I’m interested in how AI can solve everyday problems.</p>
         </div>
         <div class="hero-portrait">
           <img src="assets/catherine-portrait.webp" alt="Catherine Tam holding bouquets of flowers" width="960" height="1280" fetchpriority="high">
@@ -44,11 +46,12 @@
 
     <section class="section work-section shell" id="work" aria-labelledby="work-title">
       <div class="section-heading work-heading">
-        <h2 id="work-title">Selected projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects" hidden></div>
+        <h2 id="work-title">My projects</h2>
       </div>
-      <p id="project-count" class="sr-only" role="status"></p>
-      <div class="project-grid"></div>
+      <div class="project-carousel">
+        <div id="project-ring" hidden></div>
+        <div class="project-grid"></div>
+      </div>
       <noscript><p>Enable JavaScript to explore the project gallery and walkthrough.</p></noscript>
       <template id="project-card-template">
         <article class="project-card">
@@ -66,7 +69,6 @@
             <div class="project-actions">
               <button class="text-button walkthrough-link" type="button">Open walkthrough</button>
               <a class="text-button repository-link" hidden>View on GitHub</a>
-              <span class="repository-note" hidden>Private repository</span>
             </div>
             <details>
               <summary>Read case study</summary>
@@ -80,29 +82,27 @@
     <section class="walkthrough-section" id="walkthrough" aria-labelledby="walkthrough-title" hidden>
       <div class="shell walkthrough-inner">
         <div class="walkthrough-intro">
-          <h2 id="walkthrough-title" tabindex="-1">Project walkthrough</h2>
+          <h2 id="walkthrough-title">Project walkthroughs</h2>
           <p>Explore the problem, my approach, the technology and where the work stands.</p>
-          <div class="walkthrough-chooser" hidden>
-            <label for="project-select">Choose a project</label>
-            <div class="select-wrap"><select id="project-select"></select></div>
-          </div>
         </div>
-        <div class="walkthrough-card">
-          <div class="walkthrough-meta">
-            <p id="walkthrough-project"></p>
-            <span id="walkthrough-status" class="status"></span>
-          </div>
-          <div class="step-tabs" role="tablist" aria-label="Walkthrough steps">
-            <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true" data-step="problem">Problem</button>
-            <button type="button" role="tab" id="tab-approach" aria-controls="panel-approach" aria-selected="false" tabindex="-1" data-step="approach">Approach</button>
-            <button type="button" role="tab" id="tab-technologies" aria-controls="panel-technologies" aria-selected="false" tabindex="-1" data-step="technologies">Technologies</button>
-            <button type="button" role="tab" id="tab-outcome" aria-controls="panel-outcome" aria-selected="false" tabindex="-1" data-step="outcome">Outcome</button>
-          </div>
-          <div class="step-panel" id="panel-problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0"></div>
-          <div class="step-panel" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach" tabindex="0" hidden></div>
-          <div class="step-panel" id="panel-technologies" role="tabpanel" aria-labelledby="tab-technologies" tabindex="0" hidden></div>
-          <div class="step-panel" id="panel-outcome" role="tabpanel" aria-labelledby="tab-outcome" tabindex="0" hidden></div>
-        </div>
+        <div class="walkthrough-list"></div>
+        <template id="walkthrough-template">
+          <details class="walkthrough-item" name="project-walkthrough">
+            <summary><span class="walkthrough-name"></span><span class="status"></span></summary>
+            <div class="walkthrough-card">
+              <div class="step-tabs" role="tablist" aria-label="Walkthrough steps">
+                <button type="button" role="tab" id="tab-problem" aria-controls="panel-problem" aria-selected="true" data-step="problem">Problem</button>
+                <button type="button" role="tab" id="tab-approach" aria-controls="panel-approach" aria-selected="false" tabindex="-1" data-step="approach">Approach</button>
+                <button type="button" role="tab" id="tab-technologies" aria-controls="panel-technologies" aria-selected="false" tabindex="-1" data-step="technologies">Technologies</button>
+                <button type="button" role="tab" id="tab-outcome" aria-controls="panel-outcome" aria-selected="false" tabindex="-1" data-step="outcome">Outcome</button>
+              </div>
+              <div class="step-panel" id="panel-problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0"></div>
+              <div class="step-panel" id="panel-approach" role="tabpanel" aria-labelledby="tab-approach" tabindex="0" hidden></div>
+              <div class="step-panel" id="panel-technologies" role="tabpanel" aria-labelledby="tab-technologies" tabindex="0" hidden></div>
+              <div class="step-panel" id="panel-outcome" role="tabpanel" aria-labelledby="tab-outcome" tabindex="0" hidden></div>
+            </div>
+          </details>
+        </template>
       </div>
     </section>
 
@@ -117,7 +117,7 @@
         </li>
         <li>
           <div class="experience-meta"><strong>Cenitex</strong><span>February – August 2025</span></div>
-          <div><h3>Graduate, Automation &amp; Engineering</h3><p>Contributed to enterprise scripting and workflow automation. Worked with engineering teams on integration testing and troubleshooting.</p></div>
+          <div><h3>Graduate, Automation and Engineering</h3><p>Contributed to enterprise scripting and workflow automation. Worked with engineering teams on integration testing and troubleshooting.</p></div>
         </li>
         <li>
           <div class="experience-meta"><strong>Uniting Vic.Tas</strong><span>February – May 2024</span></div>
@@ -132,14 +132,18 @@
       </div>
       <div class="education-grid">
         <article class="degree-card">
-          <div class="degree-meta"><span>University of Melbourne</span><time datetime="2024">2024</time></div>
+          <div class="degree-meta"><span>University of Melbourne</span><span>Feb 2023 – Dec 2024</span></div>
           <h3>Master of Information Technology</h3>
           <p>Artificial Intelligence</p>
+          <h4>Relevant coursework</h4>
+          <p>Algorithms and Complexity, Java Object-Oriented Programming, Database Systems, Machine Learning, Software Project Management, AI Planning, Natural Language Processing, Software Project, and Data Visualisation.</p>
         </article>
         <article class="degree-card">
-          <div class="degree-meta"><span>University of Melbourne</span><time datetime="2022">2022</time></div>
+          <div class="degree-meta"><span>University of Melbourne</span><span>Feb 2020 – Dec 2022</span></div>
           <h3>Bachelor of Commerce</h3>
           <p>Economics and Finance</p>
+          <h4>Scholarship</h4>
+          <p>Recipient of the Bachelor of Commerce Global Scholarship 2020.</p>
         </article>
       </div>
     </section>
@@ -150,64 +154,65 @@
       </div>
       <div class="skills-grid">
         <article class="skill-card">
-          <h3>Web development</h3>
-          <ul class="tags"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>HTML &amp; CSS</li><li>Tailwind CSS</li><li>REST APIs</li></ul>
+          <h3>Software development</h3>
+          <ul class="tags skill-tags"><li><a class="skill-chip icon-typescript" href="https://www.typescriptlang.org/">TypeScript</a></li><li><a class="skill-chip icon-javascript" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a></li><li><a class="skill-chip icon-react" href="https://react.dev/">React</a></li><li><a class="skill-chip icon-nextdotjs" href="https://nextjs.org/">Next.js</a></li><li><a class="skill-chip icon-python" href="https://www.python.org/">Python (academic)</a></li><li><a class="skill-chip icon-html5" href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a></li><li><a class="skill-chip icon-css" href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></li><li><a class="skill-chip icon-tailwindcss" href="https://tailwindcss.com/">Tailwind CSS</a></li></ul>
         </article>
         <article class="skill-card">
-          <h3>Enterprise automation</h3>
-          <ul class="tags"><li>PowerShell</li><li>Ansible Automation Platform</li><li>ServiceNow</li><li>Active Directory</li><li>SCCM</li><li>Power Automate</li></ul>
+          <h3>AI and generative AI</h3>
+          <ul class="tags"><li>LLMs</li><li>AI application development</li><li>Copilot Studio</li><li>AI agents</li><li>Prompt engineering</li><li>Agent guardrails</li><li>Retrieval-augmented generation (RAG)</li><li>AI output evaluation and validation</li></ul>
         </article>
         <article class="skill-card">
-          <h3>Applied AI &amp; data</h3>
-          <ul class="tags"><li>Microsoft Copilot Studio</li><li>Agent evaluation</li><li>RAG prototyping</li><li>Python</li><li>Azure Cosmos DB</li><li>Dataverse</li></ul>
+          <h3>Data and integration</h3>
+          <ul class="tags"><li>Azure Cosmos DB</li><li>Dataverse</li><li>Snowflake Cortex</li><li>OpenFlow</li><li>SharePoint</li><li>REST APIs</li><li>HTTP-triggered workflows</li><li>Data processing</li><li>Enterprise system integration</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>Cloud and DevOps</h3>
+          <ul class="tags skill-tags"><li><a class="skill-chip icon-git" href="https://git-scm.com/">Git</a></li><li><a class="skill-chip icon-githubactions" href="https://github.com/features/actions">GitHub Actions</a></li></ul><ul class="tags"><li>Microsoft Azure</li><li>CI/CD pipelines</li><li>Azure DevOps</li><li>Bicep</li><li>Environment configuration</li><li>Deployments</li></ul>
+        </article>
+        <article class="skill-card">
+          <h3>Automation and enterprise platforms</h3>
+          <ul class="tags"><li>Power Automate</li><li>Power Apps</li><li>Ansible Automation Platform</li><li>PowerShell</li><li>ServiceNow</li><li>Active Directory</li><li>SCCM</li></ul>
         </article>
       </div>
     </section>
 
     <section class="section personal-section shell" id="off-the-clock" aria-labelledby="personal-title">
       <div class="personal-intro">
-        <h2 id="personal-title">Off the <em>clock.</em></h2>
-        <p>I was born and raised in Macao. I moved to Melbourne in 2020 for uni and have lived here ever since.</p>
-        <div class="personal-location">
-          <figure>
+        <div class="personal-title-row">
+          <h2 id="personal-title">Off the <em>clock.</em></h2>
+          <figure class="polaroid macao-polaroid">
             <div class="macao-photo">
               <img src="assets/macao-tower.webp" alt="Macao Tower and the waterfront at dusk" width="720" height="960" loading="lazy" decoding="async">
             </div>
-            <figcaption>Macao Tower</figcaption>
           </figure>
-          <figure>
-            <div class="macao-map">
-              <img src="assets/macao-estuary.webp" alt="Map of the Pearl River Estuary, with Macao on the west bank and Hong Kong to the east" width="720" height="486" loading="lazy" decoding="async">
-              <span class="macao-map-neighbour" aria-hidden="true">Hong Kong</span>
-              <a class="macao-map-link" href="https://en.wikipedia.org/wiki/Macau" aria-label="Macao on Wikipedia">
-                <span class="map-pin" aria-hidden="true"></span>
-                <span>Macao</span>
-              </a>
-            </div>
-            <figcaption>Pearl River Estuary</figcaption>
-          </figure>
+        </div>
+        <p>I was born and raised in Macao. I moved to Melbourne in 2020 for uni and have lived here ever since.</p>
+        <div class="macao-map">
+          <img src="assets/macao-region.webp" alt="Regional map showing Macao and nearby Hong Kong." width="960" height="680" loading="lazy" decoding="async">
+          <a class="macao-map-link" href="https://en.wikipedia.org/wiki/Macau" target="_blank" rel="noopener noreferrer" aria-label="Macao on Wikipedia (opens in a new tab)">
+            <span class="map-pin" aria-hidden="true"></span>
+            <span>Macao</span>
+          </a>
+          <span class="map-region map-hong-kong" aria-hidden="true">Hong Kong</span>
         </div>
       </div>
       <div class="personal-notes">
         <article class="personal-note personal-tennis">
-          <span class="personal-note-emoji" aria-hidden="true">🎾</span>
-          <h3>On the court</h3>
+          <h3>On the court <span class="personal-note-emoji" aria-hidden="true">🎾</span></h3>
           <p>I play tennis most weeks. My two-handed backhand is the shot I trust most, and I’m still working on getting more spin.</p>
         </article>
         <article class="personal-note personal-movement">
-          <span class="personal-note-emoji" aria-hidden="true">🏃‍♀️</span>
-          <h3>On the move</h3>
+          <h3>On the move <span class="personal-note-emoji" aria-hidden="true">🏃‍♀️</span></h3>
           <p>I do Pilates and run the occasional parkrun. I ran the 5K at the Nike Melbourne Marathon Festival in October 2025 and finished the Run Melbourne 10K in July 2026.</p>
         </article>
         <article class="personal-note personal-everyday">
           <div class="personal-everyday-copy">
-            <span class="personal-note-emoji" aria-hidden="true">🥐 ☕️ 🍰</span>
-            <h3>Little things I love</h3>
+            <h3>Little things I <span class="note-ending">love <span class="personal-note-emoji" aria-hidden="true">🍰</span></span></h3>
             <p>I love trying new cafés around Melbourne and taking photos of ordinary days. My camera roll is full of pastries, coffees and drinks, but finding a café I’d tried recently meant a lot of scrolling. That’s what inspired <a href="#work">Record Your Day</a>.</p>
           </div>
-          <div class="personal-cafe-photo">
+          <figure class="polaroid cafe-polaroid"><div class="personal-cafe-photo">
             <img src="assets/melbourne-cafe.webp" alt="Pastries and two iced drinks by a Melbourne café window" width="720" height="960" loading="lazy" decoding="async">
-          </div>
+          </div></figure>
         </article>
       </div>
     </section>
@@ -215,10 +220,11 @@
     <section class="shell contact-section" id="contact" aria-labelledby="contact-title">
       <div class="contact-panel">
         <h2 id="contact-title">Let’s <em>connect.</em></h2>
-        <p>Have a project in mind or just want to say hi? I’d love to hear from you.</p>
+        <p>Want to connect or just say hi? I’d love to hear from you.</p>
         <div class="contact-actions">
-          <a class="button button-light" href="https://www.linkedin.com/in/catherinetam/">Connect on LinkedIn</a>
-          <a class="contact-email" href="mailto:catherinetwlam@gmail.com">catherinetwlam@gmail.com</a>
+          <a class="icon-link icon-linkedin" href="https://www.linkedin.com/in/catherinetam/" aria-label="LinkedIn"><span aria-hidden="true">LinkedIn</span></a>
+          <a class="icon-link icon-envelope" href="mailto:catherinetwlam@gmail.com" aria-label="Email"><span aria-hidden="true">Email</span></a>
+          <a class="icon-link icon-github" href="https://github.com/catherinetam" aria-label="GitHub"><span aria-hidden="true">GitHub</span></a>
         </div>
       </div>
       <section class="feedback-panel" id="feedback" aria-labelledby="feedback-title">

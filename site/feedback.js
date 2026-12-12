@@ -9,16 +9,6 @@ if (/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(feedbackEndpoint)) {
   feedbackFields.disabled = false;
   feedbackStatus.textContent = "";
 
-  feedbackForm.addEventListener("pointerdown", event => {
-    if (event.target === feedbackMessage || event.target.closest("label")?.control === feedbackMessage) {
-      feedbackMessage.classList.add("pointer-focused");
-    }
-  });
-  feedbackMessage.addEventListener("blur", () => feedbackMessage.classList.remove("pointer-focused"));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Tab") feedbackMessage.classList.remove("pointer-focused");
-  });
-
   feedbackMessage.addEventListener("input", () => feedbackMessage.setCustomValidity(""));
   feedbackForm.addEventListener("submit", async event => {
     event.preventDefault();

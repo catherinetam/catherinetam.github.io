@@ -3,7 +3,7 @@ const projects = [
   {
     id: "record-your-day",
     name: "Record Your Day",
-    type: "Personal project",
+    type: "Photo journaling web app",
     categories: ["Web development"],
     status: "In progress",
     description: "A photo journal in development. The planned flow lets you capture a moment, preview it, decide whether to keep it, and revisit saved photos in a calendar recap.",
